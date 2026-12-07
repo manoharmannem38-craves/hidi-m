@@ -1,0 +1,35 @@
+.site-header { position: fixed; inset: 0 0 auto; z-index: 50; padding: 20px; color: var(--warm-white); transition: all .7s ease; }
+.site-header--scrolled { padding-top: 12px; padding-bottom: 12px; background: rgba(250,247,242,.86); color: var(--espresso); backdrop-filter: blur(14px); }
+.site-header__inner { max-width: 1600px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; position: relative; }
+.site-header__logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: block; width: 142px; height: auto; line-height: 0; }
+.site-header__logo img { display: block; width: 100%; height: auto; }
+.site-header__contact { display: none; }
+.site-header__actions { display: flex; align-items: center; gap: 24px; }
+.menu-trigger { color: inherit; cursor: pointer; }
+.desktop-only { display: inline; }.mobile-only { display: none; }
+.menu-overlay { position: fixed; inset: 0; z-index: 60; background: var(--burgundy); opacity: 0; pointer-events: none; transition: opacity .7s ease; color: var(--ivory); }
+.menu-overlay--open { opacity: 1; pointer-events: auto; }
+.menu-overlay__top { padding: 20px; display: flex; align-items: center; justify-content: space-between; }
+.menu-overlay__logo { width: 142px; height: auto; display: block; }
+.menu-close { color: var(--ivory); cursor: pointer; }
+.menu-overlay__nav { height: calc(100% - 96px); padding: 0 20px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.menu-link { font-size: 44px; color: var(--ivory); transform: translateY(12px); opacity: 0; transition: color .5s ease, opacity .5s ease, transform .7s var(--ease-luxe); }
+.menu-overlay--open .menu-link { opacity: 1; transform: none; }
+.menu-link:hover { color: var(--rose); }
+@media (min-width: 768px) {
+  .site-header { padding-left: 40px; padding-right: 40px; }
+  .site-header--scrolled { padding-top: 14px; padding-bottom: 14px; }
+  .site-header__contact { display: inline; }
+  .site-header__logo { width: 164px; }
+  .menu-overlay__top { padding-left: 40px; padding-right: 40px; }
+  .menu-overlay__logo { width: 164px; }
+  .menu-overlay__nav { padding-left: 80px; padding-right: 80px; }
+  .menu-link { font-size: 72px; }
+}
+@media (max-width: 767px) {
+  .site-header { padding: 16px; }
+  .site-header--scrolled { padding-top: 10px; padding-bottom: 10px; }
+  .site-header__logo { width: 112px; }
+  .desktop-only { display: none; }
+  .mobile-only { display: inline; }
+}
